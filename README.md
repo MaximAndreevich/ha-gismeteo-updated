@@ -7,7 +7,6 @@
 [![License][license-shield]][license]
 
 [![hacs][hacs-shield]][hacs]
-[![Project Maintenance][maintenance-shield]][user_profile]
 
 [![Community Forum][forum-shield]][forum]
 
@@ -154,21 +153,19 @@ See separate [license file](LICENSE.md) for full text.
 
 ***
 
-[component]: https://github.com/Limych/ha-gismeteo
-[commits-shield]: https://img.shields.io/github/commit-activity/y/Limych/ha-gismeteo.svg?style=popout
-[commits]: https://github.com/Limych/ha-gismeteo/commits/dev
+[component]: https://github.com/MaximAndreevich/ha-gismeteo-updated
+[commits-shield]: https://img.shields.io/github/commit-activity/y/MaximAndreevich/ha-gismeteo-updated.svg?style=popout
+[commits]: https://github.com/MaximAndreevich/ha-gismeteo-updated/commits/dev
 [hacs-shield]: https://img.shields.io/badge/HACS-Custom-orange.svg?style=popout
 [hacs]: https://hacs.xyz
-[exampleimg]: https://github.com/Limych/ha-gismeteo/raw/dev/gismeteo_logo.jpg
+[exampleimg]: gismeteo_logo.jpg
 [forum-shield]: https://img.shields.io/badge/community-forum-brightgreen.svg?style=popout
 [forum]: https://community.home-assistant.io/t/gismeteo-weather-provider/109668
-[license]: https://github.com/Limych/ha-gismeteo/blob/main/LICENSE.md
+[license]: LICENSE.md
 [license-shield]: https://img.shields.io/badge/license-Creative_Commons_BY--NC--SA_License-lightgray.svg?style=popout
-[maintenance-shield]: https://img.shields.io/badge/maintainer-Andrey%20Khrolenok%20%40Limych-blue.svg?style=popout
-[releases-shield]: https://img.shields.io/github/release/Limych/ha-gismeteo.svg?style=popout
-[releases]: https://github.com/Limych/ha-gismeteo/releases
-[releases-latest]: https://github.com/Limych/ha-gismeteo/releases/latest
-[user_profile]: https://github.com/Limych
-[report_bug]: https://github.com/Limych/ha-gismeteo/issues/new?template=bug_report.md
-[suggest_idea]: https://github.com/Limych/ha-gismeteo/issues/new?template=feature_request.md
-[contributors]: https://github.com/Limych/ha-gismeteo/graphs/contributors
+[releases-shield]: https://img.shields.io/github/release/MaximAndreevich/ha-gismeteo-updated.svg?style=popout
+[releases]: https://github.com/MaximAndreevich/ha-gismeteo-updated/releases
+[latest-release]: https://github.com/MaximAndreevich/ha-gismeteo-updated/releases/latest
+[report_bug]: https://github.com/MaximAndreevich/ha-gismeteo-updated/issues/new?template=bug.yml
+[suggest_idea]: https://github.com/MaximAndreevich/ha-gismeteo-updated/issues/new?template=feature_request.yml
+[contributors]: https://github.com/MaximAndreevich/ha-gismeteo-updated/graphs/contributors
