@@ -9,6 +9,7 @@ from homeassistant.const import CONF_NAME, CONF_SHOW_ON_MAP
 from homeassistant.core import HomeAssistant
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
+from custom_components.gismeteo.config_flow import GismeteoOptionsFlowHandler
 from custom_components.gismeteo.const import CONF_ADD_SENSORS, DOMAIN
 
 from .const import TEST_CONFIG
@@ -112,6 +113,19 @@ async def test_options_flow(hass: HomeAssistant):
         CONF_ADD_SENSORS: False,
         CONF_SHOW_ON_MAP: False,
     }
+
+
+def test_options_flow_supports_read_only_config_entry():
+    """The flow must not assign HA's read-only config_entry property."""
+    entry = MockConfigEntry(domain=DOMAIN, data=TEST_CONFIG)
+    with patch.object(
+        GismeteoOptionsFlowHandler,
+        "config_entry",
+        property(lambda _: entry),
+        create=True,
+    ):
+        handler = GismeteoOptionsFlowHandler(entry)
+    assert handler.options == dict(entry.options)
 
 
 async def test_options_flow_fail(hass: HomeAssistant):

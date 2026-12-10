@@ -43,7 +43,6 @@ class GismeteoFlowHandler(config_entries.ConfigFlow, domain=DOMAIN):
     """Config flow for Gismeteo."""
 
     VERSION = 1
-    CONNECTION_CLASS = config_entries.CONN_CLASS_CLOUD_POLL
 
     def __init__(self) -> None:
         """Init config flow."""
@@ -123,14 +122,14 @@ class GismeteoOptionsFlowHandler(config_entries.OptionsFlow):
 
     def __init__(self, config_entry: ConfigEntry) -> None:
         """Initialize HACS options flow."""
-        self.config_entry = config_entry
+        self._gismeteo_entry = config_entry
         self.options = dict(config_entry.options)
 
     async def async_step_init(
         self, user_input: ConfigType = None  # noqa: ARG002
     ) -> config_entries.ConfigFlowResult:  # pylint: disable=unused-argument
         """Manage the options."""
-        if self.config_entry.source == config_entries.SOURCE_IMPORT:
+        if self._gismeteo_entry.source == config_entries.SOURCE_IMPORT:
             return self.async_abort(reason="no_options_available")
 
         return await self.async_step_user()
@@ -158,12 +157,12 @@ class GismeteoOptionsFlowHandler(config_entries.OptionsFlow):
                         vol.Optional(CONF_FORECAST_DAYS): forecast_days_int,
                     }
                 ),
-                self.config_entry.options,
+                self._gismeteo_entry.options,
             ),
         )
 
     async def _update_options(self) -> config_entries.ConfigFlowResult:
         """Update config entry options."""
         return self.async_create_entry(
-            title=self.config_entry.data.get(CONF_NAME), data=self.options
+            title=self._gismeteo_entry.data.get(CONF_NAME), data=self.options
         )

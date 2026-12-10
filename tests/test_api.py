@@ -3,7 +3,7 @@
 from datetime import datetime
 from http import HTTPStatus
 from typing import Any
-from unittest.mock import AsyncMock, patch
+from unittest.mock import AsyncMock, Mock, patch
 
 import pytest
 from aiohttp import ClientSession
@@ -214,6 +214,24 @@ async def test_async_get_forecast():
             data = await gismeteo.async_get_forecast()
 
     assert data == "test data"
+
+
+async def test_async_get_parsed_uses_international_domain():
+    """Request the forecast page from the international domain."""
+    with patch.object(
+        GismeteoApiClient,
+        "_async_get_data",
+        side_effect=[
+            load_fixture("forecast.xml"),
+            load_fixture("forecast_parsed.html"),
+        ],
+    ) as get_data:
+        gismeteo = GismeteoApiClient(Mock(), location_key=LOCATION_KEY)
+        await gismeteo.async_get_parsed()
+
+    assert get_data.await_args_list[1].args[0] == (
+        "https://meteofor.com/weather-razvilka-167413/10-days/"
+    )
 
 
 async def test_async_get_parsed(gismeteo_api):
