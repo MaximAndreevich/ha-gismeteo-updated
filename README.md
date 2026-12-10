@@ -8,7 +8,6 @@
 
 [![hacs][hacs-shield]][hacs]
 [![Project Maintenance][maintenance-shield]][user_profile]
-[![Support me on Patreon][patreon-shield]][patreon]
 
 [![Community Forum][forum-shield]][forum]
 
@@ -76,15 +75,6 @@ gismeteo:
 ```
 
 See below detailed descriptions to configure component.
-
-<p align="center">* * *</p>
-I put a lot of work into making this repo and component available and updated to inspire and help others! I will be glad to receive thanks from you — it will give me new strength and add enthusiasm:
-<p align="center"><br>
-<a href="https://www.patreon.com/join/limych?" target="_blank"><img src="http://khrolenok.ru/support_patreon.png" alt="Patreon" width="250" height="48"></a>
-<br>or&nbsp;support via Bitcoin or Etherium:<br>
-<a href="https://sochain.com/a/mjz640g" target="_blank"><img src="http://khrolenok.ru/support_bitcoin.png" alt="Bitcoin" width="150"><br>
-16yfCfz9dZ8y8yuSwBFVfiAa3CNYdMh7Ts</a>
-</p>
 
 ## Configuration variables
 
@@ -272,5 +262,3 @@ See separate [license file](LICENSE.md) for full text.
 [report_bug]: https://github.com/Limych/ha-gismeteo/issues/new?template=bug_report.md
 [suggest_idea]: https://github.com/Limych/ha-gismeteo/issues/new?template=feature_request.md
 [contributors]: https://github.com/Limych/ha-gismeteo/graphs/contributors
-[patreon-shield]: https://img.shields.io/endpoint.svg?url=https%3A%2F%2Fshieldsio-patreon.vercel.app%2Fapi%3Fusername%3DLimych%26type%3Dpatrons&style=popout
-[patreon]: https://www.patreon.com/join/limych
