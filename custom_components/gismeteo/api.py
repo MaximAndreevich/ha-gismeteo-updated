@@ -406,6 +406,10 @@ class GismeteoApiClient:
 
     def apparent_temperature(self, src: dict | None = None) -> float | None:
         """Return the apparent temperature."""
+        src = src or self._current
+        apparent = src.get(ATTR_FORECAST_NATIVE_APPARENT_TEMP)
+        if apparent is not None:
+            return apparent
         temp = self.temperature(src)
         humi = self.humidity(src)
         wind = self.wind_speed(src)
@@ -684,6 +688,7 @@ class GismeteoApiClient:
                 ),
                 ATTR_FORECAST_CONDITION: self._get(current_v, "descr"),
                 ATTR_FORECAST_NATIVE_TEMP: self._get(current_v, "tflt", float),
+                ATTR_FORECAST_NATIVE_APPARENT_TEMP: self._get(current_v, "hi", float),
                 ATTR_FORECAST_NATIVE_PRESSURE: self._get(current_v, "p", int),
                 ATTR_FORECAST_HUMIDITY: self._get(current_v, "hum", int),
                 ATTR_FORECAST_NATIVE_WIND_SPEED: self._get(current_v, "ws", int),
@@ -694,7 +699,7 @@ class GismeteoApiClient:
                     current_v, "prflt", float
                 ),
                 ATTR_FORECAST_PRECIPITATION_INTENSITY: self._get(current_v, "pr", int),
-                ATTR_FORECAST_IS_STORM: (self._get(current_v, "ts") == 1),
+                ATTR_FORECAST_IS_STORM: (self._get(current_v, "ts", int) == 1),
                 ATTR_FORECAST_GEOMAGNETIC_FIELD: self._get(current_v, "grade", int),
                 ATTR_FORECAST_PHENOMENON: self._get(current_v, "ph", int),
                 ATTR_FORECAST_WATER_TEMPERATURE: self._get(current_v, "water_t", float),
@@ -721,6 +726,9 @@ class GismeteoApiClient:
                         ATTR_FORECAST_IS_DAYTIME: sunrise < tstamp < sunset,
                         ATTR_FORECAST_CONDITION: self._get(fc_v, "descr"),
                         ATTR_FORECAST_NATIVE_TEMP: self._get(fc_v, "t", int),
+                        ATTR_FORECAST_NATIVE_APPARENT_TEMP: self._get(
+                            fc_v, "hi", float
+                        ),
                         ATTR_FORECAST_NATIVE_PRESSURE: self._get(fc_v, "p", int)
                         or None,
                         ATTR_FORECAST_HUMIDITY: self._get(fc_v, "hum", int),
@@ -734,7 +742,7 @@ class GismeteoApiClient:
                         ATTR_FORECAST_PRECIPITATION_INTENSITY: self._get(
                             fc_v, "pr", int
                         ),
-                        ATTR_FORECAST_IS_STORM: (fc_v.get("ts") == 1),
+                        ATTR_FORECAST_IS_STORM: (self._get(fc_v, "ts", int) == 1),
                         ATTR_FORECAST_GEOMAGNETIC_FIELD: self._get(fc_v, "grade", int),
                     }
 
@@ -784,7 +792,7 @@ class GismeteoApiClient:
                     ATTR_FORECAST_PRECIPITATION_TYPE: self._get(day, "pt", int),
                     ATTR_FORECAST_PRECIPITATION_AMOUNT: self._get(day, "prflt", float),
                     ATTR_FORECAST_PRECIPITATION_INTENSITY: self._get(day, "pr", int),
-                    ATTR_FORECAST_IS_STORM: (self._get(day, "ts") == 1),
+                    ATTR_FORECAST_IS_STORM: (self._get(day, "ts", int) == 1),
                     ATTR_FORECAST_GEOMAGNETIC_FIELD: self._get(day, "grademax", int),
                 }
 

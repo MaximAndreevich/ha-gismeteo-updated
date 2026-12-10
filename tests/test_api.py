@@ -446,6 +446,7 @@ async def test_api_init():
         "sunset": datetime(2021, 2, 21, 20, 47, tzinfo=TZ180),
         "condition": "Mainly cloudy, light snow",
         "native_temperature": -7.0,
+        "native_apparent_temperature": -12.0,
         "native_pressure": 746,
         "humidity": 86,
         "native_wind_speed": 3,
@@ -473,6 +474,7 @@ async def test_api_init():
         "native_pressure": 746,
         "is_storm": False,
         "native_temperature": -7,
+        "native_apparent_temperature": -12.0,
         "wind_bearing": 5,
         "native_wind_gust_speed": None,
         "native_wind_speed": 3,
@@ -644,15 +646,22 @@ async def test_apparent_temperature():
     """Test apparent temperature feels like."""
     gismeteo = await init_gismeteo()
 
-    assert gismeteo.apparent_temperature() == -12.3
-    assert gismeteo.apparent_temperature(gismeteo.current_data) == -12.3
+    assert gismeteo.apparent_temperature() == -12.0
+    assert gismeteo.apparent_temperature(gismeteo.current_data) == -12.0
 
-    assert gismeteo.apparent_temperature(gismeteo.forecast_data(0)) == -12.3
-    assert gismeteo.apparent_temperature(gismeteo.forecast_data(3)) == -17.2
+    assert gismeteo.apparent_temperature(gismeteo.forecast_data(0)) == -12.0
+    assert gismeteo.apparent_temperature(gismeteo.forecast_data(3)) == -17.0
+
+    fallback = {"native_temperature": -7, "humidity": 86, "native_wind_speed": 3}
+    assert gismeteo.apparent_temperature(fallback) == -12.3
+    assert (
+        gismeteo.apparent_temperature({**fallback, "native_apparent_temperature": 0})
+        == 0
+    )
 
     for stype in ["temperature", "humidity", "wind_speed"]:
         with patch.object(gismeteo, stype, return_value=None):
-            assert gismeteo.apparent_temperature() is None
+            assert gismeteo.apparent_temperature(fallback) is None
 
 
 async def test_water_temperature():
@@ -808,6 +817,36 @@ async def test_is_storm():
 
     assert gismeteo.is_storm(gismeteo.forecast_data(0)) is False
     assert gismeteo.is_storm(gismeteo.forecast_data(3)) is False
+
+
+async def test_storm_from_xml():
+    """Storm flags in XML affect current, hourly and daily conditions."""
+    xml = load_fixture("forecast.xml").replace(
+        'hi="-12" cl="3" pt="2" pr="3" prflt="2.2" ts="0"',
+        'hi="-12" cl="3" pt="2" pr="3" prflt="2.2" ts="1"',
+    )
+    xml = xml.replace('prflt="0.3" ts="0" water_t', 'prflt="0.3" ts="1" water_t')
+    xml = xml.replace(
+        'cl="3" pt="2" pr="2" ts="0" icon=',
+        'cl="3" pt="2" pr="2" ts="1" icon=',
+        1,
+    )
+    async with ClientSession() as client:
+        gismeteo = GismeteoApiClient(client, location_key=LOCATION_KEY)
+        with (
+            patch.object(gismeteo, "async_get_forecast", return_value=xml),
+            patch.object(gismeteo, "async_update_parsed", new_callable=AsyncMock),
+        ):
+            assert await gismeteo.async_update()
+
+    assert gismeteo.is_storm() is True
+    assert gismeteo.condition() == ATTR_CONDITION_LIGHTNING_RAINY
+    assert gismeteo.forecast_data(0)["is_storm"] is True
+    assert gismeteo.forecast_data(0, ForecastMode.DAILY)["is_storm"] is True
+    assert (
+        gismeteo.forecast(ForecastMode.HOURLY)[0]["condition"]
+        == ATTR_CONDITION_LIGHTNING_RAINY
+    )
 
 
 async def test_geomagnetic_field():

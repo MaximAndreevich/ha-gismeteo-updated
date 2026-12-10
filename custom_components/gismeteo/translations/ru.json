@@ -1,10 +1,10 @@
 {
     "entity": {
       "sensor": {
-        "forecast_period_today": {"name": "Прогноз сегодня"},
-        "forecast_period_tomorrow": {"name": "Прогноз завтра"},
-        "forecast_period_three_days": {"name": "Прогноз на 3 дня"},
-        "forecast_period_week": {"name": "Прогноз на неделю"},
+        "forecast_period_today": {"name": "Прогноз 1: сегодня"},
+        "forecast_period_tomorrow": {"name": "Прогноз 2: завтра"},
+        "forecast_period_three_days": {"name": "Прогноз 3: на 3 дня"},
+        "forecast_period_week": {"name": "Прогноз 4: на неделю"},
         "condition": {
           "name": "Погода",
           "state": {

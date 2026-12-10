@@ -1,10 +1,10 @@
 {
     "entity": {
       "sensor": {
-        "forecast_period_today": {"name": "Forecast today"},
-        "forecast_period_tomorrow": {"name": "Forecast tomorrow"},
-        "forecast_period_three_days": {"name": "Forecast 3 days"},
-        "forecast_period_week": {"name": "Forecast week"},
+        "forecast_period_today": {"name": "Forecast 1: today"},
+        "forecast_period_tomorrow": {"name": "Forecast 2: tomorrow"},
+        "forecast_period_three_days": {"name": "Forecast 3: 3 days"},
+        "forecast_period_week": {"name": "Forecast 4: week"},
         "condition": {
           "name": "Condition",
           "state": {
