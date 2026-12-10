@@ -134,6 +134,27 @@ class GismeteoWeather(GismeteoEntity, CoordinatorWeatherEntity):
         """Return the UV index."""
         return self._gismeteo.uv_index()
 
+    @property
+    def extra_state_attributes(self) -> dict:
+        """Expose additional current measurements without separate sensors."""
+        return {
+            key: value
+            for key in (
+                "precipitation_amount",
+                "rain_amount",
+                "snow_amount",
+                "is_storm",
+                "geomagnetic_field",
+                "water_temperature",
+                "pollen_birch",
+                "pollen_grass",
+                "pollen_ragweed",
+                "road_condition",
+                "wind_bearing_label",
+            )
+            if (value := getattr(self._gismeteo, key)()) is not None
+        }
+
     @callback
     def _async_forecast_daily(self) -> list[Forecast] | None:
         """Return the daily forecast in native units."""

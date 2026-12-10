@@ -26,13 +26,9 @@ from homeassistant.const import (
 )
 from homeassistant.core import callback
 
-from . import _get_api_client, forecast_days_int  # pylint: disable=unused-import
+from . import _get_api_client
 from .api import ApiError
-from .const import (  # pylint: disable=unused-import
-    CONF_ADD_SENSORS,
-    CONF_FORECAST_DAYS,
-    DOMAIN,
-)
+from .const import DOMAIN
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -139,8 +135,6 @@ class GismeteoOptionsFlowHandler(config_entries.OptionsFlow):
     ) -> config_entries.ConfigFlowResult:
         """Handle a flow initialized by the user."""
         if user_input is not None:
-            if CONF_FORECAST_DAYS in self.options:
-                self.options[CONF_FORECAST_DAYS] = None
             self.options.update(user_input)
             return await self._update_options()
 
@@ -153,8 +147,6 @@ class GismeteoOptionsFlowHandler(config_entries.OptionsFlow):
                             CONF_SHOW_ON_MAP,
                             default=self.options.get(CONF_SHOW_ON_MAP, False),
                         ): bool,
-                        vol.Required(CONF_ADD_SENSORS, default=False): bool,
-                        vol.Optional(CONF_FORECAST_DAYS): forecast_days_int,
                     }
                 ),
                 self._gismeteo_entry.options,

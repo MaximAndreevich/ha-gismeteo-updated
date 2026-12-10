@@ -10,7 +10,7 @@ from homeassistant.core import HomeAssistant
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from custom_components.gismeteo.config_flow import GismeteoOptionsFlowHandler
-from custom_components.gismeteo.const import CONF_ADD_SENSORS, DOMAIN
+from custom_components.gismeteo.const import DOMAIN
 
 from .const import TEST_CONFIG
 
@@ -101,7 +101,7 @@ async def test_options_flow(hass: HomeAssistant):
     # Enter some fake data into the form
     result = await hass.config_entries.options.async_configure(
         result["flow_id"],
-        user_input={CONF_ADD_SENSORS: False},
+        user_input={CONF_SHOW_ON_MAP: False},
     )
 
     # Verify that the flow finishes
@@ -110,7 +110,6 @@ async def test_options_flow(hass: HomeAssistant):
 
     # Verify that the options were updated
     assert entry.options == {
-        CONF_ADD_SENSORS: False,
         CONF_SHOW_ON_MAP: False,
     }
 

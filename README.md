@@ -58,9 +58,9 @@ I also suggest you [visit the support topic][forum] on the community forum.
 Adding the following to your `configuration.yaml` file will create two weather locations,
 one for the home coordinates and one for the remote location.
 
-The first location will create one entity: just weather provider. The second location will create 21
-sensors: four groups of sensors for current weather and forecasts for today and 2 days forward.
-Another 78 sensors will be created but disabled. You can enable that sensors through device settings.
+Each location provides a weather entity, four forecast sensors (today, tomorrow,
+three days and a week), and four current weather sensors (temperature, humidity,
+wind speed and pressure).
 ```yaml
 # Example configuration.yaml entry
 gismeteo:
@@ -70,8 +70,6 @@ gismeteo:
     name: Our Country House
     latitude: ...
     longitude: ...
-    add_sensors: yes
-    forecast_days: 2
 ```
 
 See below detailed descriptions to configure component.
@@ -100,110 +98,22 @@ See below detailed descriptions to configure component.
 >   _Default value: false_
 >
 > **add_sensors:**\
->   _(boolean) (Optional) (Default: false)_\
->   Enable this option to add current weather and forecast sensors to the frontend.
+>   _(legacy option)_ Accepted for compatibility; the four current weather sensors are always created.
 >
 > **forecast_days:**\
->   _(positive int; 0–6) (Optional) (Default: do not create any sensors)_\
->   How many days ahead to make forecast sensors.\
->   **Note:** Forecast sensors will be created only if `add_sensors` option is enabled.\
->   **Note:** If you only need a forecast sensors for today, specify `0`.
+>   _(legacy option)_ Accepted for compatibility; it no longer creates individual forecast sensors.
 
-When `sensors` option are enabled, it creates 20 sensors. Each shows one aspect of current weather. Only few basic sensors are enabled by default. But you can enable any sensor through device settings.
+The four forecast sensors are created for every location. Today and tomorrow
+show the weather condition as their state and the day's forecast as attributes. The three-day
+and week sensors show the number of available days as their state and provide a `forecast`
+list in their attributes. Their forecasts come from the shared XML response used by the
+weather entity, with no separate requests. Missing days are omitted; a sensor with no data
+has an unknown state. The XML does not currently provide a monthly forecast. Older individual
+daily forecast sensors and current weather sensors other than the four listed above
+are removed from the entity registry.
 
-When you add `forecast_days` option, integration creates additional 21 sensors for each day. Each shows one aspect of forecast weather for that day. As usual, only few basic sensors are enabled by default.
-
-List of sensors that will be created:
-> **condition**\
->   A human-readable text summary.
->
-> **temperature**\
->   The air temperature.
->
-> **apparent_temperature**\
->   The apparent air temperature.
->
-> **low_temperature**\
->   The lowest air temperature per day.
->
-> **humidity**\
->   The relative humidity of air.
->
-> **pressure**\
->   The sea-level air pressure.
->
-> **wind_speed**\
->   The wind speed.
->
-> **wind_gusts_speed**\
->   The wind gusts speed.
->
-> **wind_bearing**\
->   The wind bearing as an angle.
->
-> **wind_bearing_2**\
->   The wind bearing as human-readable text.
->
-> **cloud_coverage**\
->   Cloud coverage as a percentage.
->
-> **precipitation**\
->   The precipitation amount volume.
->
-> **rain_amount**\
->   The rain amount volume.
->
-> **snow_amount**\
->   The snow amount volume.
->
-> **storm**\
->   The storm prediction.
->
-> **geomagnetic_field**\
->   The geomagnetic field value:\
->   1 = No noticeable geomagnetic disturbance\
->   2 = Small geomagnetic disturbances\
->   3 = Weak geomagnetic storm\
->   4 = Small geomagnetic storm\
->   5 = Moderate geomagnetic storm\
->   6 = Severe geomagnetic storm\
->   7 = Hard geomagnetic storm\
->   8 = Extreme geomagnetic storm
->
-> **water_temperature**\
->   The temperature of water.
->
-> **uv_index**\
->   The ultraviolet index:\
->   0–2 = Low\
->   3–5 = Moderate\
->   6–7 = High\
->   8–10 = Very high\
->   11+ = Extreme
->
-> **birch_pollen**\
->   Birch pollen concentration index:\
->   1–10 = Low\
->   11–50 = Moderate\
->   51–500 = High\
->   501+ = Very high
->
-> **grass_pollen**\
->   Cereal grasses pollen concentration index:\
->   1–10 = Low\
->   11–50 = Moderate\
->   51–500 = High\
->   501+ = Very high
->
-> **ragweed_pollen**\
->   Ragweed pollen concentration index:\
->   1–10 = Low\
->   11–50 = Moderate\
->   51–500 = High\
->   501+ = Very high
->
-> **road_condition**\
->   Road surface condition as a human-readable text.
+The current weather sensors report temperature, humidity, wind speed and pressure.
+Other available values can be read from the weather entity or forecast attributes.
 
 ## Track updates
 

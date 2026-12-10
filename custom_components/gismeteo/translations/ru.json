@@ -1,6 +1,10 @@
 {
     "entity": {
       "sensor": {
+        "forecast_period_today": {"name": "Прогноз сегодня"},
+        "forecast_period_tomorrow": {"name": "Прогноз завтра"},
+        "forecast_period_three_days": {"name": "Прогноз на 3 дня"},
+        "forecast_period_week": {"name": "Прогноз на неделю"},
         "condition": {
           "name": "Погода",
           "state": {
@@ -227,9 +231,7 @@
         "step": {
             "user": {
                 "data": {
-                    "show_on_map": "Показывать объекты на карте",
-                    "add_sensors": "Сенсоры включены",
-                    "forecast_days": "Сенсоры прогноза на (дней)"
+                    "show_on_map": "Показывать объекты на карте"
                 },
                 "title": "Настройки Gismeteo"
             }

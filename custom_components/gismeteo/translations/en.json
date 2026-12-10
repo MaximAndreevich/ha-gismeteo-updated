@@ -1,6 +1,10 @@
 {
     "entity": {
       "sensor": {
+        "forecast_period_today": {"name": "Forecast today"},
+        "forecast_period_tomorrow": {"name": "Forecast tomorrow"},
+        "forecast_period_three_days": {"name": "Forecast 3 days"},
+        "forecast_period_week": {"name": "Forecast week"},
         "condition": {
           "name": "Condition",
           "state": {
@@ -227,9 +231,7 @@
         "step": {
             "user": {
                 "data": {
-                    "show_on_map": "Show entities on map",
-                    "add_sensors": "Sensor entities enabled",
-                    "forecast_days": "Forecast sensors to show (days)"
+                    "show_on_map": "Show entities on map"
                 },
                 "title": "Gismeteo Options"
             }

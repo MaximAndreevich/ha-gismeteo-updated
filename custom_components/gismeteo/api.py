@@ -201,12 +201,17 @@ class GismeteoApiClient:
     ) -> dict[str, Any]:
         """Return forecast data."""
         now = dt_util.now()
+        if mode == ForecastMode.DAILY:
+            for data in self._forecast_daily:
+                fc_time = data.get(ATTR_FORECAST_TIME)
+                if fc_time is not None and fc_time.date() == (
+                    now.astimezone(fc_time.tzinfo).date() + timedelta(days=pos)
+                ):
+                    return data
+            return {}
+
         forecast = []
-        for data in (
-            self._forecast_hourly
-            if mode == ForecastMode.HOURLY
-            else self._forecast_daily
-        ):
+        for data in self._forecast_hourly:
             fc_time = data.get(ATTR_FORECAST_TIME)
             if fc_time is None:
                 continue  # pragma: no cover
@@ -604,7 +609,7 @@ class GismeteoApiClient:
                     ATTR_FORECAST_HUMIDITY: self.humidity(i),
                     ATTR_FORECAST_WIND_BEARING: self.wind_bearing(i),
                     ATTR_FORECAST_WIND_BEARING_LABEL: self.wind_bearing_label(i),
-                    ATTR_FORECAST_NATIVE_WIND_GUST_SPEED: self.wind_speed(i),
+                    ATTR_FORECAST_NATIVE_WIND_GUST_SPEED: self.wind_gust_speed(i),
                     ATTR_FORECAST_NATIVE_WIND_SPEED: self.wind_speed(i),
                     ATTR_FORECAST_PRECIPITATION_TYPE: self.precipitation_type(i),
                     ATTR_FORECAST_NATIVE_PRECIPITATION: self.precipitation_amount(i),

@@ -1,6 +1,6 @@
 # pylint: disable=protected-access,redefined-outer-name
 """Tests for Gismeteo integration."""
-from datetime import datetime
+from datetime import UTC, datetime
 from http import HTTPStatus
 from typing import Any
 from unittest.mock import AsyncMock, Mock, patch
@@ -492,6 +492,24 @@ async def test_api_init():
     }
     assert gismeteo.current_data == expected_current
     assert gismeteo.forecast_data(0) == expected_forecast
+
+
+async def test_daily_forecast_data_uses_location_dates():
+    """Missing days must not shift the forecasts assigned to sensors."""
+    gismeteo = await init_gismeteo()
+    today = gismeteo.forecast_data(0, ForecastMode.DAILY)
+    day_after = gismeteo.forecast_data(2, ForecastMode.DAILY)
+    gismeteo._forecast_daily = [today, day_after]
+
+    assert gismeteo.forecast_data(0, ForecastMode.DAILY) == today
+    assert gismeteo.forecast_data(1, ForecastMode.DAILY) == {}
+    assert gismeteo.forecast_data(2, ForecastMode.DAILY) == day_after
+
+    # At this UTC time it is already tomorrow at the forecast location.
+    now = datetime(2021, 2, 21, 22, 30, tzinfo=UTC)
+    with patch.object(dt_util, "now", return_value=now):
+        assert gismeteo.forecast_data(0, ForecastMode.DAILY) == {}
+        assert gismeteo.forecast_data(1, ForecastMode.DAILY) == day_after
 
 
 async def test_async_update():
