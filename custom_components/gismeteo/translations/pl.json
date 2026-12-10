@@ -14,7 +14,7 @@
                     "longitude": "Długość geograficzna",
                     "name": "Nazwa"
                 },
-                "description": "Jeśli potrzebujesz pomocy przy konfiguracji zajrzyj tutaj: https://github.com/Limych/ha-gismeteo"
+                "description": "Jeśli potrzebujesz pomocy przy konfiguracji zajrzyj tutaj: https://github.com/MaximAndreevich/ha-gismeteo-updated#configuration-examples"
             }
         }
     },

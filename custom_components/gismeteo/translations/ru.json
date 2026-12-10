@@ -219,7 +219,7 @@
                     "longitude": "Долгота",
                     "name": "Название"
                 },
-                "description": "Ознакомьтесь с инструкциями, если Вам нужна помощь с настройкой:\nhttps://github.com/Limych/ha-gismeteo",
+                "description": "Инструкции по настройке:\nhttps://github.com/MaximAndreevich/ha-gismeteo-updated#configuration-examples",
                 "title": "Gismeteo"
             }
         }

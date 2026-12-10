@@ -14,7 +14,7 @@
                     "longitude": "Longitude",
                     "name": "Nome"
                 },
-                "description": "Se precisar de ajuda com a configuração, dê uma olhada aqui: https://github.com/Limych/ha-gismeteo"
+                "description": "Se precisar de ajuda com a configuração, dê uma olhada aqui: https://github.com/MaximAndreevich/ha-gismeteo-updated#configuration-examples"
             }
         }
     },
