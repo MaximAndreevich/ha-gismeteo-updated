@@ -128,7 +128,7 @@ class _GettingMethod(Enum):
 class GismeteoApiClient:
     """Gismeteo API implementation."""
 
-    def __init__(  # noqa: PLR0913
+    def __init__(
         self,
         session: ClientSession,
         location_key: int | None = None,
@@ -509,7 +509,9 @@ class GismeteoApiClient:
         return (
             50
             if cloudiness == 101  # noqa: PLR2004
-            else int(cloudiness * 100 / 3) if cloudiness is not None else None
+            else int(cloudiness * 100 / 3)
+            if cloudiness is not None
+            else None
         )
 
     def rain_amount(self, src: dict | None = None) -> float | None:

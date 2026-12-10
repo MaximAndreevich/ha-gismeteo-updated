@@ -17,13 +17,14 @@
 # See here for more info: https://docs.pytest.org/en/latest/fixture.html (note that
 # pytest includes fixtures OOB which you can use as defined on this page)
 import asyncio
+from typing import Any
 from unittest.mock import MagicMock, patch
 
 import pytest
+from homeassistant.util import dt as dt_util
 from pytest_homeassistant_custom_component.common import load_fixture
 
 from custom_components.gismeteo import GismeteoApiClient
-from homeassistant.util import dt as dt_util
 
 pytest_plugins = "pytest_homeassistant_custom_component"  # pylint: disable=invalid-name
 
@@ -33,12 +34,10 @@ pytest_plugins = "pytest_homeassistant_custom_component"  # pylint: disable=inva
 @pytest.fixture(autouse=True)
 def auto_enable_custom_integrations(enable_custom_integrations):
     """Automatically enable loading custom integrations in all tests."""
-    yield
+    return
 
 
-# This fixture is used to prevent HomeAssistant from attempting to create and dismiss persistent
-# notifications. These calls would fail without this fixture since the persistent_notification
-# integration is never loaded during a test.
+# Prevent persistent notifications, since that integration is not loaded in tests.
 @pytest.fixture(name="skip_notifications", autouse=True)
 def skip_notifications_fixture():
     """Skip notification calls."""
@@ -57,7 +56,7 @@ def gismeteo_api():
     forecast_parsed_data = load_fixture("forecast_parsed.html")
 
     # pylint: disable=unused-argument
-    def mock_data(*args, **kwargs):
+    def mock_data(*args: str, **kwargs: Any) -> str:
         return (
             location_data
             if args[0].find("/cities/") >= 0
@@ -79,8 +78,7 @@ def gismeteo_api():
         yield
 
 
-# This fixture, when used, will result in calls to async_get_data to return None. To have the call
-# return a value, we would add the `return_value=<VALUE_TO_RETURN>` parameter to the patch call.
+# This fixture makes async_update return None. Supply return_value to change it.
 @pytest.fixture(name="bypass_get_data")
 def bypass_get_data_fixture():
     """Skip calls to get data from API."""
@@ -88,8 +86,7 @@ def bypass_get_data_fixture():
         yield
 
 
-# In this fixture, we are forcing calls to async_get_data to raise an Exception. This is useful
-# for exception handling.
+# This fixture makes async_update raise an exception for error handling tests.
 @pytest.fixture(name="error_on_get_data")
 def error_get_data_fixture():
     """Simulate error when retrieving data from API."""
@@ -103,6 +100,6 @@ class AsyncMock(MagicMock):
     """Async version of Mock class."""
 
     # pylint: disable=useless-super-delegation,invalid-overridden-method
-    async def __call__(self, *args, **kwargs):
+    async def __call__(self, *args: Any, **kwargs: Any) -> Any:
         """Call class methods."""
         return super().__call__(*args, **kwargs)

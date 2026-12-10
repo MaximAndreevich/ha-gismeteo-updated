@@ -1,13 +1,14 @@
 # pylint: disable=protected-access,redefined-outer-name
 """Tests for Gismeteo integration."""
+
 from unittest.mock import Mock
+
+from homeassistant.const import UnitOfPressure, UnitOfSpeed, UnitOfTemperature
+from homeassistant.core import HomeAssistant
 
 from custom_components.gismeteo import GismeteoDataUpdateCoordinator
 from custom_components.gismeteo.const import ATTRIBUTION
 from custom_components.gismeteo.weather import GismeteoWeather
-from homeassistant.const import UnitOfPressure, UnitOfSpeed, UnitOfTemperature
-from homeassistant.core import HomeAssistant
-
 from tests.const import TEST_UNIQUE_ID
 
 
@@ -33,9 +34,17 @@ async def test_extra_weather_attributes(hass: HomeAssistant):
     mock_api = Mock()
     mock_api.attributes = {}
     for key in (
-        "precipitation_amount", "rain_amount", "snow_amount", "is_storm",
-        "geomagnetic_field", "water_temperature", "pollen_birch", "pollen_grass",
-        "pollen_ragweed", "road_condition", "wind_bearing_label",
+        "precipitation_amount",
+        "rain_amount",
+        "snow_amount",
+        "is_storm",
+        "geomagnetic_field",
+        "water_temperature",
+        "pollen_birch",
+        "pollen_grass",
+        "pollen_ragweed",
+        "road_condition",
+        "wind_bearing_label",
     ):
         getattr(mock_api, key).return_value = None
     mock_api.geomagnetic_field.return_value = 3

@@ -1,5 +1,6 @@
 # pylint: disable=protected-access,redefined-outer-name
 """Tests for Gismeteo integration."""
+
 from datetime import UTC, datetime
 from http import HTTPStatus
 from typing import Any
@@ -104,7 +105,6 @@ async def test__async_get_data(mock_get):
     """Test with valid location data."""
     mock_get.return_value.__aenter__.return_value.status = HTTPStatus.OK
     mock_get.return_value.__aenter__.return_value.text = AsyncMock(return_value="qwe")
-    #
     async with ClientSession() as client:
         gismeteo = GismeteoApiClient(client, latitude=LATITUDE, longitude=LONGITUDE)
         city_id = await gismeteo._async_get_data("some_url")
@@ -112,7 +112,6 @@ async def test__async_get_data(mock_get):
     assert city_id == "qwe"
 
     mock_get.return_value.__aenter__.return_value.status = 404
-    #
     async with ClientSession() as client:
         gismeteo = GismeteoApiClient(client, latitude=LATITUDE, longitude=LONGITUDE)
         with pytest.raises(ApiError):

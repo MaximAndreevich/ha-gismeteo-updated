@@ -122,7 +122,8 @@ class GismeteoOptionsFlowHandler(config_entries.OptionsFlow):
         self.options = dict(config_entry.options)
 
     async def async_step_init(
-        self, user_input: ConfigType = None  # noqa: ARG002
+        self,
+        user_input: ConfigType = None,  # noqa: ARG002
     ) -> config_entries.ConfigFlowResult:  # pylint: disable=unused-argument
         """Manage the options."""
         if self._gismeteo_entry.source == config_entries.SOURCE_IMPORT:

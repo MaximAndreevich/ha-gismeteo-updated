@@ -5,7 +5,6 @@
 """Cache controller."""
 
 import logging
-import os
 import time
 from pathlib import Path
 from typing import Any
@@ -24,7 +23,6 @@ class Cache:
         params = params or {}
 
         cache_dir = params.get("cache_dir")
-        #
         self._cache_time = params.get("cache_time", 0)
         self._domain = params.get("domain")
 
@@ -41,10 +39,9 @@ class Cache:
 
         if self._cache_dir and self._cache_dir.exists():
             _LOGGER.debug("Cleaning cache directory %s", self._cache_dir)
-            files = os.listdir(self._cache_dir)
+            files = list(self._cache_dir.iterdir())
             _LOGGER.debug(files)
-            for file_name in files:
-                file_path = self._cache_dir / file_name
+            for file_path in files:
                 try:
                     file_time = file_path.stat().st_mtime
                     if (file_time + cache_time) <= now_time:

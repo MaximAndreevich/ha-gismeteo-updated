@@ -1,7 +1,13 @@
 # pylint: disable=protected-access,redefined-outer-name
 """Tests for Gismeteo integration."""
-from unittest.mock import Mock, patch
+
 from datetime import UTC, datetime
+from unittest.mock import Mock, patch
+
+from homeassistant.components.sensor import SensorDeviceClass, SensorEntityDescription
+from homeassistant.components.weather import ATTR_FORECAST_TEMP
+from homeassistant.const import UnitOfTemperature
+from homeassistant.core import HomeAssistant
 
 from custom_components.gismeteo import GismeteoDataUpdateCoordinator
 from custom_components.gismeteo.const import ATTRIBUTION
@@ -10,11 +16,6 @@ from custom_components.gismeteo.sensor import (
     GismeteoSensor,
     _gen_entities,
 )
-from homeassistant.components.sensor import SensorDeviceClass, SensorEntityDescription
-from homeassistant.components.weather import ATTR_FORECAST_TEMP
-from homeassistant.const import UnitOfTemperature
-from homeassistant.core import HomeAssistant
-
 from tests.const import TEST_UNIQUE_ID
 
 

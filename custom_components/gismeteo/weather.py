@@ -1,7 +1,8 @@
 #  Copyright (c) 2019-2024, Andrey "Limych" Khrolenok <andrey@khrolenok.ru>
 #  Creative Commons BY-NC-SA 4.0 International Public License
 #  (see LICENSE.md or https://creativecommons.org/licenses/by-nc-sa/4.0/)
-"""The Gismeteo component.
+"""
+The Gismeteo component.
 
 For more details about this platform, please refer to the documentation at
 https://github.com/Limych/ha-gismeteo/
@@ -14,7 +15,7 @@ from homeassistant.components.weather import (
     Forecast,
     WeatherEntityFeature,
 )
-from homeassistant.config_entries import SOURCE_IMPORT
+from homeassistant.config_entries import SOURCE_IMPORT, ConfigEntry
 from homeassistant.const import (
     CONF_NAME,
     UnitOfPrecipitationDepth,
@@ -23,6 +24,7 @@ from homeassistant.const import (
     UnitOfTemperature,
 )
 from homeassistant.core import HomeAssistant, callback
+from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from . import GismeteoDataUpdateCoordinator, deslugify
 from .const import ATTRIBUTION, COORDINATOR, DOMAIN, DOMAIN_YAML, ForecastMode
@@ -31,14 +33,17 @@ from .entity import GismeteoEntity
 _LOGGER = logging.getLogger(__name__)
 
 
-async def async_setup_entry(hass: HomeAssistant, config_entry, async_add_entities):
+async def async_setup_entry(
+    hass: HomeAssistant,
+    config_entry: ConfigEntry,
+    async_add_entities: AddEntitiesCallback,
+) -> None:
     """Add a Gismeteo weather entities."""
     entities = []
     if config_entry.source == SOURCE_IMPORT:
         # Setup from configuration.yaml
-        for uid, config in hass.data[DOMAIN_YAML].items():
-            if config is None:
-                config = {}
+        for uid, location_config in hass.data[DOMAIN_YAML].items():
+            config = location_config or {}
             location_name = config.get(CONF_NAME, deslugify(uid))
             coordinator = hass.data[DOMAIN][uid][COORDINATOR]
 
@@ -46,7 +51,7 @@ async def async_setup_entry(hass: HomeAssistant, config_entry, async_add_entitie
 
     else:
         # Setup from config entry
-        config = config_entry.data.copy()  # type: ConfigType
+        config = config_entry.data.copy()
         config.update(config_entry.options)
 
         location_name = config[CONF_NAME]
@@ -54,7 +59,7 @@ async def async_setup_entry(hass: HomeAssistant, config_entry, async_add_entitie
 
         entities.append(GismeteoWeather(coordinator, location_name))
 
-    async_add_entities(entities, False)
+    async_add_entities(entities)
 
 
 class GismeteoWeather(GismeteoEntity, CoordinatorWeatherEntity):

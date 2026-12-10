@@ -45,7 +45,6 @@ DOMAIN: Final = "gismeteo"
 VERSION: Final = "3.1.1"
 ATTRIBUTION: Final = "Data provided by Gismeteo"
 ISSUE_URL: Final = "https://github.com/Limych/ha-gismeteo/issues"
-#
 DOMAIN_YAML: Final = f"{DOMAIN}_yaml"
 
 STARTUP_MESSAGE: Final = f"""
@@ -74,7 +73,6 @@ DEFAULT_NAME: Final = "Gismeteo"
 # Attributes
 ATTR_SUNRISE: Final = "sunrise"
 ATTR_SUNSET: Final = "sunset"
-#
 ATTR_FORECAST_WIND_BEARING_LABEL: Final = "wind_bearing_label"
 ATTR_FORECAST_PRECIPITATION_TYPE: Final = "precipitation_type"
 ATTR_FORECAST_PRECIPITATION_AMOUNT: Final = "precipitation_amount"
@@ -90,7 +88,6 @@ ATTR_FORECAST_UV_INDEX = "uv_index"
 ATTR_FORECAST_ROAD_CONDITION: Final = "road_condition"
 ATTR_FORECAST_RAIN_AMOUNT: Final = "rain_amount"
 ATTR_FORECAST_SNOW_AMOUNT: Final = "snow_amount"
-#
 ATTR_LAT = "lat"
 ATTR_LON = "lon"
 
@@ -98,7 +95,6 @@ COORDINATOR: Final = "coordinator"
 UNDO_UPDATE_LISTENER: Final = "undo_update_listener"
 
 ENDPOINT_URL: Final = "https://services.gismeteo.ru/inform-service/inf_chrome"
-#
 PARSER_URL_FORMAT: Final = "https://meteofor.com/weather-{}/10-days/"
 PARSER_USER_AGENT: Final = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)"

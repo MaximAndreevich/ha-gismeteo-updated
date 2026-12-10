@@ -54,14 +54,13 @@ def cache_dir(config):
 
 def test__clean_dir(config, cache_dir):
     """Cache controller tests."""
-    assert len(os.listdir(config["cache_dir"])) == len(cache_dir["old"]) + len(
-        cache_dir["new"]
-    )
+    files = list(Path(config["cache_dir"]).iterdir())
+    assert len(files) == len(cache_dir["old"]) + len(cache_dir["new"])
 
     config["clean_dir"] = True
     Cache(config)
 
-    assert len(os.listdir(config["cache_dir"])) == len(cache_dir["new"])
+    assert len(list(Path(config["cache_dir"]).iterdir())) == len(cache_dir["new"])
 
 
 def test__get_file_path():

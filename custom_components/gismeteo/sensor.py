@@ -1,15 +1,16 @@
 #  Copyright (c) 2019-2024, Andrey "Limych" Khrolenok <andrey@khrolenok.ru>
 #  Creative Commons BY-NC-SA 4.0 International Public License
 #  (see LICENSE.md or https://creativecommons.org/licenses/by-nc-sa/4.0/)
-"""The Gismeteo component.
+"""
+The Gismeteo component.
 
 For more details about this platform, please refer to the documentation at
 https://github.com/Limych/ha-gismeteo/
 """
 
+import logging
 from datetime import date, datetime
 from decimal import Decimal
-import logging
 
 from homeassistant.components.sensor import (
     PLATFORM_SCHEMA,
@@ -45,9 +46,9 @@ CURRENT_SENSOR_KEYS = frozenset({"temperature", "humidity", "wind_speed", "press
 def _gen_entities(
     location_name: str,
     coordinator: GismeteoDataUpdateCoordinator,
-):
+) -> list[SensorEntity]:
     """Generate entities."""
-    entities = [
+    entities: list[SensorEntity] = [
         GismeteoPeriodSensor(coordinator, location_name, key, start, days)
         for key, start, days in (
             ("today", 0, 1),
@@ -69,15 +70,14 @@ async def async_setup_entry(
     hass: HomeAssistant,
     config_entry: ConfigEntry,
     async_add_entities: AddEntitiesCallback,
-):
+) -> None:
     """Add Gismeteo sensor entities."""
     entities = []
     legacy_ids = set()
     if config_entry.source == SOURCE_IMPORT:
         # Setup from configuration.yaml
-        for uid, config in hass.data[DOMAIN_YAML].items():
-            if config is None:
-                config = {}
+        for uid, location_config in hass.data[DOMAIN_YAML].items():
+            config = location_config or {}
             location_name = config.get(CONF_NAME, deslugify(uid))
             coordinator = hass.data[DOMAIN][uid][COORDINATOR]
             legacy_ids.update(_legacy_sensor_ids(coordinator.unique_id))
@@ -130,7 +130,7 @@ class GismeteoSensor(GismeteoEntity, SensorEntity):
         description: SensorEntityDescription,
         location_name: str,
         day: int | None = None,
-    ):
+    ) -> None:
         """Initialize the sensor."""
         super().__init__(coordinator, location_name)
 
@@ -156,7 +156,6 @@ class GismeteoSensor(GismeteoEntity, SensorEntity):
     def native_value(self) -> StateType | date | datetime | Decimal:
         """Return the value reported by the sensor."""
         try:
-
             if self._day is None:
                 res = getattr(self._gismeteo, self.entity_description.key)()
             else:
@@ -170,13 +169,12 @@ class GismeteoSensor(GismeteoEntity, SensorEntity):
                 else:
                     res = getattr(self._gismeteo, self.entity_description.key)(forecast)
 
-            return res
-
         except KeyError:  # pragma: no cover
             _LOGGER.warning(
                 "Condition is currently not available: %s", self.entity_description.key
             )
             return None
+        return res
 
 
 class GismeteoPeriodSensor(GismeteoEntity, SensorEntity):
@@ -217,8 +215,13 @@ class GismeteoPeriodSensor(GismeteoEntity, SensorEntity):
                     for key, value in forecast.items()
                 }
                 for key in (
-                    "cloud_coverage", "rain_amount", "snow_amount", "is_storm",
-                    "geomagnetic_field", "pollen_birch", "pollen_grass",
+                    "cloud_coverage",
+                    "rain_amount",
+                    "snow_amount",
+                    "is_storm",
+                    "geomagnetic_field",
+                    "pollen_birch",
+                    "pollen_grass",
                     "pollen_ragweed",
                 ):
                     value = getattr(self._gismeteo, key)(raw)
