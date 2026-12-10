@@ -44,18 +44,22 @@ async def test_period_sensors(hass: HomeAssistant):
     api.attributes = {}
     first = datetime(2026, 12, 10, tzinfo=UTC)
     third = datetime(2026, 12, 12, tzinfo=UTC)
+    seventh = datetime(2026, 12, 16, tzinfo=UTC)
     api.forecast.return_value = [
         {"datetime": first, "condition": "sunny", "native_temperature": 10},
         {"datetime": third, "condition": "rainy", "native_temperature": 5},
+        {"datetime": seventh, "condition": "cloudy", "native_temperature": 3},
     ]
     api.forecast_data.side_effect = lambda day, _mode: {
         0: {"datetime": first},
         2: {"datetime": third},
+        6: {"datetime": seventh},
     }.get(day, {})
     coordinator = GismeteoDataUpdateCoordinator(hass, TEST_UNIQUE_ID, api)
     today = GismeteoPeriodSensor(coordinator, "Test", "today", 0, 1)
     tomorrow = GismeteoPeriodSensor(coordinator, "Test", "tomorrow", 1, 1)
     three_days = GismeteoPeriodSensor(coordinator, "Test", "three_days", 0, 3)
+    week = GismeteoPeriodSensor(coordinator, "Test", "week", 0, 7)
 
     assert today.native_value == "sunny"
     assert today.extra_state_attributes["native_temperature"] == 10
@@ -64,6 +68,19 @@ async def test_period_sensors(hass: HomeAssistant):
     assert tomorrow.extra_state_attributes == {}
     assert three_days.native_value == 2
     assert len(three_days.extra_state_attributes["forecast"]) == 2
+    for sensor in (three_days, week):
+        attributes = sensor.extra_state_attributes
+        assert attributes["day_1"] == attributes["forecast"][0]
+        assert "day_2" not in attributes
+        assert attributes["day_3"] == attributes["forecast"][1]
+        assert attributes["day_3"]["datetime"] == third.isoformat()
+    assert "day_7" not in three_days.extra_state_attributes
+    assert week.extra_state_attributes["day_7"]["datetime"] == seventh.isoformat()
+
+    api.forecast_data.side_effect = None
+    api.forecast_data.return_value = {}
+    assert week.native_value is None
+    assert week.extra_state_attributes == {"forecast": []}
 
 
 async def test_entity_initialization(hass: HomeAssistant):

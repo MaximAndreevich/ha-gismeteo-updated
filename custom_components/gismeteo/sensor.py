@@ -212,13 +212,13 @@ class GismeteoPeriodSensor(GismeteoEntity, SensorEntity):
         self._start = start
         self._days = days
 
-    def _forecast(self) -> list[dict]:
+    def _forecast(self) -> dict[int, dict]:
         """Select the requested calendar days from the cached forecast."""
         forecasts = {
             item["datetime"]: item
             for item in self._gismeteo.forecast(ForecastMode.DAILY)
         }
-        result = []
+        result = {}
         for offset in range(self._start, self._start + self._days):
             raw = self._gismeteo.forecast_data(offset, ForecastMode.DAILY)
             forecast = forecasts.get(raw.get("datetime"))
@@ -240,7 +240,7 @@ class GismeteoPeriodSensor(GismeteoEntity, SensorEntity):
                     value = getattr(self._gismeteo, key)(raw)
                     if value is not None:
                         item[key] = value
-                result.append(item)
+                result[offset] = item
         return result
 
     @property
@@ -250,7 +250,7 @@ class GismeteoPeriodSensor(GismeteoEntity, SensorEntity):
         if not forecast:
             return None
         if self._days == 1:
-            return forecast[0].get(ATTR_FORECAST_CONDITION)
+            return next(iter(forecast.values())).get(ATTR_FORECAST_CONDITION)
         return len(forecast)
 
     @property
@@ -258,5 +258,8 @@ class GismeteoPeriodSensor(GismeteoEntity, SensorEntity):
         """Return daily values or the list of forecasts for the period."""
         forecast = self._forecast()
         if self._days == 1:
-            return forecast[0] if forecast else {}
-        return {"forecast": forecast}
+            return next(iter(forecast.values()), {})
+        return {
+            "forecast": list(forecast.values()),
+            **{f"day_{offset + 1}": item for offset, item in forecast.items()},
+        }

@@ -105,8 +105,10 @@ See below detailed descriptions to configure component.
 The four forecast sensors are created for every location. Today and tomorrow
 show the weather condition as their state and the day's forecast as attributes. The three-day
 and week sensors show the number of available days as their state and provide a `forecast`
-list in their attributes. Their forecasts come from the shared XML response used by the
-weather entity, with no separate requests. Missing days are omitted; a sensor with no data
+list and separate `day_1` through `day_3` or `day_7` attributes. `day_1` is today;
+missing calendar days have no corresponding attribute. The list omits missing days,
+so its indexes can differ from the day numbers. Their forecasts come from the shared XML
+response used by the weather entity, with no separate requests. Missing days are omitted; a sensor with no data
 has an unknown state. The XML does not currently provide a monthly forecast. Older individual
 daily forecast sensors and unsupported legacy current weather sensors are removed
 from the entity registry.
@@ -136,7 +138,8 @@ and do not make additional requests.
 The forecast period sensors expose their details as attributes. Today and
 tomorrow show the forecast condition as their state; the three-day and weekly
 sensors show the number of available forecast days. The `forecast` attribute
-contains the individual days for those longer periods.
+contains the individual days for those longer periods, which are also available as
+separate `day_1` to `day_3` or `day_7` attributes.
 
 ## Track updates
 
