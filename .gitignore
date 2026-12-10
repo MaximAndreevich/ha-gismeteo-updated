@@ -73,6 +73,9 @@ config/*
 !config/bootstrap.sh
 !config/configuration.yaml
 
+# Local AI project knowledge
+/ai_knowlegde_base.md
+
 
 
 /custom_components/__init__.py
