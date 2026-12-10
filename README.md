@@ -59,7 +59,7 @@ one for the home coordinates and one for the remote location.
 
 Each location provides a weather entity, four forecast sensors (today, tomorrow,
 three days and a week), and four current weather sensors (temperature, humidity,
-wind speed and pressure).
+wind speed and pressure). Additional sensors are available but disabled by default.
 ```yaml
 # Example configuration.yaml entry
 gismeteo:
@@ -108,11 +108,35 @@ and week sensors show the number of available days as their state and provide a 
 list in their attributes. Their forecasts come from the shared XML response used by the
 weather entity, with no separate requests. Missing days are omitted; a sensor with no data
 has an unknown state. The XML does not currently provide a monthly forecast. Older individual
-daily forecast sensors and current weather sensors other than the four listed above
-are removed from the entity registry.
+daily forecast sensors and unsupported legacy current weather sensors are removed
+from the entity registry.
 
-The current weather sensors report temperature, humidity, wind speed and pressure.
-Other available values can be read from the weather entity or forecast attributes.
+The weather entity provides current conditions and daily and hourly forecasts for
+the standard Home Assistant weather card. Forecast availability and intervals
+depend on the source. Storm status and the wind direction label are available
+as additional attributes when provided by the source.
+
+Additional sensors for precipitation, rain, snow, geomagnetic field, water
+temperature, pollen indices and road condition are disabled by default. Enable
+the sensors you need on the Gismeteo device page under **Settings > Devices &
+services**. Pollen and road conditions use today's daily data; some values may
+be unavailable for a location. Rain and snow can be estimates based on the
+reported precipitation intensity. All sensors share the existing weather data
+and do not make additional requests.
+
+| Additional sensor | Meaning |
+| --- | --- |
+| Precipitation | Amount reported by the source, in mm |
+| Rain amount / Snow amount | Reported or estimated amount, in mm |
+| Geomagnetic field | Geomagnetic activity index from the source |
+| Water temperature | Water temperature where available |
+| Birch / Grass / Ragweed pollen index | Today's pollen index for each plant |
+| Road condition | Today's reported road surface condition |
+
+The forecast period sensors expose their details as attributes. Today and
+tomorrow show the forecast condition as their state; the three-day and weekly
+sensors show the number of available forecast days. The `forecast` attribute
+contains the individual days for those longer periods.
 
 ## Track updates
 

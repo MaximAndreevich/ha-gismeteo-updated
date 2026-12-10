@@ -609,6 +609,7 @@ class GismeteoApiClient:
                     ATTR_FORECAST_NATIVE_TEMP: self.temperature(i),
                     ATTR_FORECAST_NATIVE_PRESSURE: self.pressure(i),
                     ATTR_FORECAST_HUMIDITY: self.humidity(i),
+                    ATTR_FORECAST_CLOUD_COVERAGE: self.cloud_coverage(i),
                     ATTR_FORECAST_WIND_BEARING: self.wind_bearing(i),
                     ATTR_FORECAST_WIND_BEARING_LABEL: self.wind_bearing_label(i),
                     ATTR_FORECAST_NATIVE_WIND_GUST_SPEED: self.wind_gust_speed(i),

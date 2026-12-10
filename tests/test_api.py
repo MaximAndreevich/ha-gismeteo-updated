@@ -511,6 +511,19 @@ async def test_daily_forecast_data_uses_location_dates():
         assert gismeteo.forecast_data(1, ForecastMode.DAILY) == day_after
 
 
+async def test_forecasts_include_cloud_coverage():
+    """Expose cloud coverage in both standard forecast types when available."""
+    gismeteo = await init_gismeteo()
+    for mode, raw in (
+        (ForecastMode.DAILY, gismeteo._forecast_daily),
+        (ForecastMode.HOURLY, gismeteo._forecast_hourly),
+    ):
+        raw[-1][ATTR_FORECAST_CLOUD_COVERAGE] = 2
+        assert gismeteo.forecast(mode)[-1][ATTR_FORECAST_CLOUD_COVERAGE] == 66
+        raw[-1][ATTR_FORECAST_CLOUD_COVERAGE] = None
+        assert ATTR_FORECAST_CLOUD_COVERAGE not in gismeteo.forecast(mode)[-1]
+
+
 async def test_async_update():
     """Test data update."""
     gismeteo = await init_gismeteo()

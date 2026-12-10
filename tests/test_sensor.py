@@ -12,6 +12,7 @@ from homeassistant.core import HomeAssistant
 from custom_components.gismeteo import GismeteoDataUpdateCoordinator
 from custom_components.gismeteo.const import ATTRIBUTION
 from custom_components.gismeteo.sensor import (
+    OPTIONAL_SENSOR_KEYS,
     GismeteoPeriodSensor,
     GismeteoSensor,
     _gen_entities,
@@ -23,13 +24,18 @@ from tests.const import TEST_UNIQUE_ID
 async def test__gen_entities(mock_coordinator):
     """Test _gen_entities function."""
     res = _gen_entities("Test location", mock_coordinator)
-    assert len(res) == 8
-    assert all(entity.entity_registry_enabled_default for entity in res)
+    assert len(res) == 8 + len(OPTIONAL_SENSOR_KEYS)
+    assert all(
+        entity.entity_registry_enabled_default
+        == (entity.entity_description.key not in OPTIONAL_SENSOR_KEYS)
+        for entity in res
+        if isinstance(entity, GismeteoSensor)
+    )
     assert {
         entity.entity_description.key
         for entity in res
         if isinstance(entity, GismeteoSensor)
-    } == {"temperature", "humidity", "wind_speed", "pressure"}
+    } == {"temperature", "humidity", "wind_speed", "pressure"} | OPTIONAL_SENSOR_KEYS
 
 
 async def test_period_sensors(hass: HomeAssistant):

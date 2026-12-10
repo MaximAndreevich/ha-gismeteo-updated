@@ -99,11 +99,21 @@ async def test_daily_forecast_sensors_registered_by_default(
     old_condition = registry.async_get_or_create(
         "sensor", DOMAIN, f"{unique_id}-condition", config_entry=entry
     )
+    old_pollen = registry.async_get_or_create(
+        "sensor", DOMAIN, f"{unique_id}-pollen_birch", config_entry=entry
+    )
     await hass.config_entries.async_setup(entry.entry_id)
     await hass.async_block_till_done()
     assert registry.async_get(old_forecast.entity_id) is None
     assert registry.async_get(old_current.entity_id) is not None
     assert registry.async_get(old_condition.entity_id) is None
+    assert registry.async_get(old_pollen.entity_id) is not None
+    water_id = registry.async_get_entity_id(
+        "sensor", DOMAIN, f"{unique_id}-water_temperature"
+    )
+    assert (
+        registry.async_get(water_id).disabled_by == er.RegistryEntryDisabler.INTEGRATION
+    )
     today_id = registry.async_get_entity_id(
         "sensor", DOMAIN, f"{unique_id}-period-today"
     )

@@ -41,6 +41,19 @@ _LOGGER = logging.getLogger(__name__)
 
 PLATFORM_SCHEMA = PLATFORM_SCHEMA.extend({})
 CURRENT_SENSOR_KEYS = frozenset({"temperature", "humidity", "wind_speed", "pressure"})
+OPTIONAL_SENSOR_KEYS = frozenset(
+    {
+        "precipitation_amount",
+        "rain_amount",
+        "snow_amount",
+        "geomagnetic_field",
+        "water_temperature",
+        "pollen_birch",
+        "pollen_grass",
+        "pollen_ragweed",
+        "road_condition",
+    }
+)
 
 
 def _gen_entities(
@@ -60,7 +73,7 @@ def _gen_entities(
     entities.extend(
         GismeteoSensor(coordinator, desc, location_name)
         for desc in SENSOR_DESCRIPTIONS
-        if desc.key in CURRENT_SENSOR_KEYS
+        if desc.key in CURRENT_SENSOR_KEYS | OPTIONAL_SENSOR_KEYS
     )
 
     return entities
@@ -113,7 +126,7 @@ def _legacy_sensor_ids(unique_id: str | None) -> set[str]:
     current_ids = {
         f"{unique_id}-{description.key}".lower()
         for description in SENSOR_DESCRIPTIONS
-        if description.key not in CURRENT_SENSOR_KEYS
+        if description.key not in CURRENT_SENSOR_KEYS | OPTIONAL_SENSOR_KEYS
     }
     return forecast_ids | current_ids
 

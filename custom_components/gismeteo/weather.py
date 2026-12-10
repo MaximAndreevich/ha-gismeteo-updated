@@ -145,16 +145,7 @@ class GismeteoWeather(GismeteoEntity, CoordinatorWeatherEntity):
         return {
             key: value
             for key in (
-                "precipitation_amount",
-                "rain_amount",
-                "snow_amount",
                 "is_storm",
-                "geomagnetic_field",
-                "water_temperature",
-                "pollen_birch",
-                "pollen_grass",
-                "pollen_ragweed",
-                "road_condition",
                 "wind_bearing_label",
             )
             if (value := getattr(self._gismeteo, key)()) is not None

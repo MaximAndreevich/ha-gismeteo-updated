@@ -47,8 +47,9 @@ async def test_extra_weather_attributes(hass: HomeAssistant):
         "wind_bearing_label",
     ):
         getattr(mock_api, key).return_value = None
+    mock_api.is_storm.return_value = True
     mock_api.geomagnetic_field.return_value = 3
     coordinator = GismeteoDataUpdateCoordinator(hass, TEST_UNIQUE_ID, mock_api)
     entity = GismeteoWeather(coordinator, "Test")
 
-    assert entity.extra_state_attributes == {"geomagnetic_field": 3}
+    assert entity.extra_state_attributes == {"is_storm": True}
